@@ -25,8 +25,16 @@ def render_item(item: Item, console: Console) -> None:
     if item.prices:
         console.print("[bold]Prices by version group:[/bold]")
         for p in item.prices:
-            buy = f"{chars.currency}{p.purchase_price}" if p.purchase_price is not None else chars.dash
-            sell = f"{chars.currency}{p.sell_price}" if p.sell_price is not None else chars.dash
+            buy = (
+                f"{chars.currency}{p.purchase_price}"
+                if p.purchase_price is not None
+                else chars.dash
+            )
+            sell = (
+                f"{chars.currency}{p.sell_price}"
+                if p.sell_price is not None
+                else chars.dash
+            )
             console.print(
                 f"  [dim]{p.version_group.name}[/dim] "
                 f"({p.currency.name}): buy {buy}, sell {sell}"

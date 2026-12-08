@@ -106,9 +106,7 @@ def test_empty_kiro_home_falls_back_to_home(home, workspace):
 
 def test_kiro_home_does_not_affect_local_install(home, workspace, tmp_path):
     kiro_home = tmp_path / "team-kiro"
-    result = _install(
-        "--agent", "kiro", "--local", env={"KIRO_HOME": str(kiro_home)}
-    )
+    result = _install("--agent", "kiro", "--local", env={"KIRO_HOME": str(kiro_home)})
     assert result.exit_code == 0, result.output
     assert (workspace / ".kiro" / "skills" / "pokecli" / "SKILL.md").is_file()
     assert not kiro_home.exists()

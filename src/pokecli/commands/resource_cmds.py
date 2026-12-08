@@ -72,9 +72,7 @@ def get(
     ),
     name_or_id: str = typer.Argument(..., help=NAME_OR_ID),
     no_cache: bool = typer.Option(False, "--no-cache", help=NO_CACHE),
-    format: str = typer.Option(
-        None, "--format", help=FORMAT, callback=validate_format
-    ),
+    format: str = typer.Option(None, "--format", help=FORMAT, callback=validate_format),
 ) -> None:
     """Fetch one resource record by name or ID."""
     res = RESOURCES_BY_NAME[resource]
@@ -122,9 +120,7 @@ def list_resources(
     ),
     limit: int = typer.Option(DEFAULT_LIMIT, "--limit", help=LIMIT),
     offset: int = typer.Option(DEFAULT_OFFSET, "--offset", help=OFFSET),
-    format: str = typer.Option(
-        None, "--format", help=FORMAT, callback=validate_format
-    ),
+    format: str = typer.Option(None, "--format", help=FORMAT, callback=validate_format),
 ) -> None:
     """Browse a resource's records with pagination."""
     fmt = resolve_format(format)
@@ -163,9 +159,7 @@ def search(
     ),
     query: str = typer.Argument(..., help=SEARCH_QUERY),
     no_cache: bool = typer.Option(False, "--no-cache", help=NO_CACHE),
-    format: str = typer.Option(
-        None, "--format", help=FORMAT, callback=validate_format
-    ),
+    format: str = typer.Option(None, "--format", help=FORMAT, callback=validate_format),
 ) -> None:
     """Find resource names containing a substring."""
     res = RESOURCES_BY_NAME[resource]
@@ -174,9 +168,7 @@ def search(
 
     index = fetch_name_index(client, res.name, no_cache, err_console)
     needle = query.strip().lower()
-    matches = [
-        entry for entry in index if needle in str(entry.get("name", "")).lower()
-    ]
+    matches = [entry for entry in index if needle in str(entry.get("name", "")).lower()]
 
     first_name = matches[0].get("name") if matches else None
     hints = get_hints(
@@ -186,7 +178,12 @@ def search(
 
     if fmt == "json":
         render_json(
-            {"resource": res.name, "query": needle, "count": len(rows), "matches": rows},
+            {
+                "resource": res.name,
+                "query": needle,
+                "count": len(rows),
+                "matches": rows,
+            },
             console,
         )
         return

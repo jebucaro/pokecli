@@ -1,3 +1,5 @@
+from typing import Self
+
 import httpx
 
 from pokecli.config import POKEAPI_BASE_URL
@@ -40,7 +42,7 @@ class PokeAPIClient:
     def close(self) -> None:
         self._client.close()
 
-    def __enter__(self) -> "PokeAPIClient":
+    def __enter__(self) -> Self:
         return self
 
     def __exit__(self, *_) -> None:

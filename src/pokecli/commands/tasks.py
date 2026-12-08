@@ -6,7 +6,6 @@ dedicated names instead of being expressed as a resource read.
 """
 
 from collections import Counter
-from typing import Optional
 
 import toons
 import typer
@@ -142,13 +141,11 @@ def moves(
     ctx: typer.Context,
     name_or_id: str = typer.Argument(..., help=POKEMON_NAME_OR_ID),
     no_cache: bool = typer.Option(False, "--no-cache", help=NO_CACHE),
-    format: str = typer.Option(
-        None, "--format", help=FORMAT, callback=validate_format
-    ),
-    method: Optional[str] = typer.Option(
+    format: str = typer.Option(None, "--format", help=FORMAT, callback=validate_format),
+    method: str | None = typer.Option(
         None, "--method", help=METHOD_FILTER, callback=validate_method
     ),
-    game: Optional[str] = typer.Option(
+    game: str | None = typer.Option(
         None, "--game", help=GAME_FILTER, callback=validate_game
     ),
 ) -> None:
@@ -235,13 +232,11 @@ def can_learn(
     name_or_id: str = typer.Argument(..., help=POKEMON_NAME_OR_ID),
     move_name: str = typer.Argument(..., help=MOVE_NAME),
     no_cache: bool = typer.Option(False, "--no-cache", help=NO_CACHE),
-    format: str = typer.Option(
-        None, "--format", help=FORMAT, callback=validate_format
-    ),
-    method: Optional[str] = typer.Option(
+    format: str = typer.Option(None, "--format", help=FORMAT, callback=validate_format),
+    method: str | None = typer.Option(
         None, "--method", help=METHOD_FILTER, callback=validate_method
     ),
-    game: Optional[str] = typer.Option(
+    game: str | None = typer.Option(
         None, "--game", help=GAME_FILTER, callback=validate_game
     ),
 ) -> None:
@@ -317,9 +312,7 @@ def evolution(
     ctx: typer.Context,
     name_or_id: str = typer.Argument(..., help=POKEMON_NAME_OR_ID),
     no_cache: bool = typer.Option(False, "--no-cache", help=NO_CACHE),
-    format: str = typer.Option(
-        None, "--format", help=FORMAT, callback=validate_format
-    ),
+    format: str = typer.Option(None, "--format", help=FORMAT, callback=validate_format),
 ) -> None:
     """Show the full evolution chain a Pokemon belongs to."""
     fmt = resolve_format(format)
@@ -365,7 +358,9 @@ def _filter_encounters(encounters: list[dict], versions: frozenset[str]) -> list
     kept = []
     for enc in encounters:
         details = [
-            vd for vd in enc.get("version_details", []) if vd["version"]["name"] in versions
+            vd
+            for vd in enc.get("version_details", [])
+            if vd["version"]["name"] in versions
         ]
         if details:
             kept.append({**enc, "version_details": details})
@@ -376,10 +371,8 @@ def encounters(
     ctx: typer.Context,
     name_or_id: str = typer.Argument(..., help=POKEMON_NAME_OR_ID),
     no_cache: bool = typer.Option(False, "--no-cache", help=NO_CACHE),
-    format: str = typer.Option(
-        None, "--format", help=FORMAT, callback=validate_format
-    ),
-    game: Optional[str] = typer.Option(
+    format: str = typer.Option(None, "--format", help=FORMAT, callback=validate_format),
+    game: str | None = typer.Option(
         None, "--game", help=GAME_FILTER, callback=validate_game
     ),
 ) -> None:
@@ -397,9 +390,7 @@ def encounters(
         result = _filter_encounters(result, resolve_game(game).versions)
 
     first_area = result[0]["location_area"]["name"] if result else None
-    hints = get_hints(
-        "encounters", {"name": pokemon_name, "first_area": first_area}
-    )
+    hints = get_hints("encounters", {"name": pokemon_name, "first_area": first_area})
     game_field = {"game": game} if game else {}
 
     if fmt == "json":
@@ -444,9 +435,7 @@ def forms(
     ctx: typer.Context,
     name_or_id: str = typer.Argument(..., help=POKEMON_NAME_OR_ID),
     no_cache: bool = typer.Option(False, "--no-cache", help=NO_CACHE),
-    format: str = typer.Option(
-        None, "--format", help=FORMAT, callback=validate_format
-    ),
+    format: str = typer.Option(None, "--format", help=FORMAT, callback=validate_format),
 ) -> None:
     """Show a species' varieties, like Mega, Alolan, or Gigantamax forms."""
     fmt = resolve_format(format)
@@ -462,9 +451,7 @@ def forms(
         if not v.get("is_default", True):
             first_variety = v.get("pokemon", {}).get("name")
             break
-    hints = get_hints(
-        "forms", {"name": species_name, "first_variety": first_variety}
-    )
+    hints = get_hints("forms", {"name": species_name, "first_variety": first_variety})
 
     if fmt == "json":
         render_json({"species": species_name, "varieties": varieties}, console)

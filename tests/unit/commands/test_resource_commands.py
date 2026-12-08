@@ -198,7 +198,9 @@ def _help_lines(command: str) -> list[str]:
 def _panel_index(lines: list[str], title: str) -> int:
     # legacy Windows consoles draw square corners instead of rounded ones
     return next(
-        i for i, line in enumerate(lines) if line.startswith((f"╭─ {title} ", f"┌─ {title} "))
+        i
+        for i, line in enumerate(lines)
+        if line.startswith((f"╭─ {title} ", f"┌─ {title} "))
     )
 
 
@@ -252,9 +254,7 @@ def test_search_matches_substring(install_client):
     install_client(
         StubClient(
             lists={
-                "pokemon": _index(
-                    ["charmander", "charmeleon", "charizard", "pikachu"]
-                )
+                "pokemon": _index(["charmander", "charmeleon", "charizard", "pikachu"])
             }
         )
     )

@@ -34,7 +34,9 @@ def test_version_group_order_is_unique_and_starts_with_gen_one():
     from pokecli.config import VERSION_GROUP_ORDER
 
     assert len(VERSION_GROUP_ORDER) == len(set(VERSION_GROUP_ORDER))
-    assert VERSION_GROUP_ORDER.index("blue-japan") < VERSION_GROUP_ORDER.index("scarlet-violet")
+    assert VERSION_GROUP_ORDER.index("blue-japan") < VERSION_GROUP_ORDER.index(
+        "scarlet-violet"
+    )
 
 
 def test_version_group_versions_cover_exactly_the_ordered_groups():

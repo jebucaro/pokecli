@@ -6,7 +6,7 @@ asserts that, since these paths live in strings and so cannot be caught by a
 signature change.
 """
 
-from typing import Callable
+from collections.abc import Callable
 
 # Placeholders for values the current response does not supply. Kept in angle
 # brackets so they read as arguments to fill in rather than literal names.

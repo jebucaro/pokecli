@@ -44,9 +44,7 @@ def clear(
 
 @app.command()
 def stats(
-    format: str = typer.Option(
-        None, "--format", help=FORMAT, callback=validate_format
-    ),
+    format: str = typer.Option(None, "--format", help=FORMAT, callback=validate_format),
 ) -> None:
     """Show cached entry counts per resource."""
     fmt = resolve_format(format)

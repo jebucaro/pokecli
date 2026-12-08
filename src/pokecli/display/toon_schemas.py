@@ -8,21 +8,21 @@ are handed directly to ``toons.dumps``. ``None`` values are preserved so the
 
 from __future__ import annotations
 
-from pokecli.models.pokemon import Pokemon, PokemonMoveEntry
-from pokecli.models.move import Move
-from pokecli.models.ability import Ability
-from pokecli.models.item import Item
-from pokecli.models.berry import Berry
-from pokecli.models.evolution import EvolutionChain, ChainLink, PokemonSpecies
 from pokecli.display._evolution_helpers import describe_trigger as _describe_trigger
 from pokecli.display.common import extract_effect_and_chance
-from pokecli.models.location import Location, LocationArea, Region
+from pokecli.models.ability import Ability
+from pokecli.models.berry import Berry
 from pokecli.models.common import ListResult
-from pokecli.models.nature import Nature
-from pokecli.models.type import PokemonType
+from pokecli.models.evolution import ChainLink, EvolutionChain, PokemonSpecies
 from pokecli.models.game import Generation, Pokedex, Version, VersionGroup
+from pokecli.models.item import Item
+from pokecli.models.location import Location, LocationArea, Region
 from pokecli.models.machine import Machine
+from pokecli.models.move import Move
+from pokecli.models.nature import Nature
+from pokecli.models.pokemon import Pokemon, PokemonMoveEntry
 from pokecli.models.pokemon_form import PokemonForm
+from pokecli.models.type import PokemonType
 
 
 def pokemon_toon(pokemon: Pokemon) -> dict:
@@ -209,7 +209,8 @@ def species_toon(species: PokemonSpecies) -> dict:
     # Get latest English flavor text
     flavor_text = None
     english_entries = [
-        f for f in species.flavor_text_entries
+        f
+        for f in species.flavor_text_entries
         if f.get("language", {}).get("name") == "en"
     ]
     if english_entries:
@@ -273,7 +274,9 @@ def region_toon(region: Region) -> dict:
     return {
         "id": region.id,
         "name": region.name,
-        "main_generation": region.main_generation.name if region.main_generation else None,
+        "main_generation": region.main_generation.name
+        if region.main_generation
+        else None,
         "locations_count": len(region.locations),
         "pokedexes": pokedexes or None,
     }
@@ -399,26 +402,24 @@ def evolution_chain_toon(chain: EvolutionChain) -> tuple[str, dict]:
 # --- List schemas (return list[dict] for tabular rendering) ---
 
 
-def pokemon_moves_toon(
-    _name: str, moves: list[PokemonMoveEntry]
-) -> list[dict]:
+def pokemon_moves_toon(_name: str, moves: list[PokemonMoveEntry]) -> list[dict]:
     """Transform Pokemon move entries into a uniform list of dicts.
 
     Columns: name, method, level.
     """
     rows: list[dict] = []
     for m in moves:
-        rows.append({
-            "name": m.name,
-            "method": m.learn_method,
-            "level": m.level if m.level > 0 else None,
-        })
+        rows.append(
+            {
+                "name": m.name,
+                "method": m.learn_method,
+                "level": m.level if m.level > 0 else None,
+            }
+        )
     return rows
 
 
-def encounters_toon(
-    _pokemon_name: str, encounters: list[dict]
-) -> list[dict]:
+def encounters_toon(_pokemon_name: str, encounters: list[dict]) -> list[dict]:
     """Transform encounter data into a uniform list of dicts.
 
     Expects the raw encounter response from PokeAPI:
@@ -441,13 +442,15 @@ def encounters_toon(
                     levels = str(min_lvl)
                 else:
                     levels = f"{min_lvl}-{max_lvl}"
-                rows.append({
-                    "area": area_name,
-                    "version": version,
-                    "method": method,
-                    "chance": chance,
-                    "levels": levels,
-                })
+                rows.append(
+                    {
+                        "area": area_name,
+                        "version": version,
+                        "method": method,
+                        "chance": chance,
+                        "levels": levels,
+                    }
+                )
 
     return rows
 

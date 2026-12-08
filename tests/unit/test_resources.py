@@ -91,7 +91,6 @@ def test_every_resource_has_a_cache_table():
     assert set(RESOURCE_NAMES) <= set(RESOURCE_TABLES)
 
 
-
 def test_resource_panel_lists_every_resource_with_its_purpose_in_table_order():
     from rich.console import Console
 

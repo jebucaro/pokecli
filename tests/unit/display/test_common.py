@@ -35,9 +35,7 @@ class TestExtractEffectAndChance:
         assert chance is None
 
     def test_chance_present_but_no_token(self):
-        text, chance = extract_effect_and_chance(
-            "Inflicts regular damage.", 30
-        )
+        text, chance = extract_effect_and_chance("Inflicts regular damage.", 30)
         assert text == "Inflicts regular damage."
         assert chance == 30
 

@@ -1,4 +1,4 @@
-from typing import Callable, TypeVar
+from collections.abc import Callable
 
 import httpx
 import typer
@@ -8,8 +8,6 @@ from rich.markup import escape
 
 from pokecli.cache.store import CacheStore
 from pokecli.models.common import ListResult
-
-T = TypeVar("T")
 
 # One request is enough to retrieve any resource's complete name index; PokeAPI
 # list endpoints offer no name filter, so `search` filters this locally.
@@ -48,7 +46,7 @@ def describe_transport_error(error: httpx.TransportError) -> str:
     return f"Network error: request to PokeAPI failed ({kind}{where}){reason}"
 
 
-def api_request(
+def api_request[T](
     call: Callable[[], T],
     err_console: Console,
     *,
@@ -140,7 +138,9 @@ def fetch_list(
     err_console: Console,
 ) -> ListResult:
     """Fetch a paginated resource list from the API, with unified error handling."""
-    data = api_request(lambda: client.list_resource(resource, limit, offset), err_console)
+    data = api_request(
+        lambda: client.list_resource(resource, limit, offset), err_console
+    )
     try:
         return ListResult.model_validate(_fill_missing_names(data))
     except ValidationError as e:

@@ -130,7 +130,9 @@ def test_moves_has_no_move_flag(install_client):
 
 def test_can_learn_exits_0_and_reports_the_method(install_client):
     install_client(_client())
-    result = runner.invoke(app, ["can-learn", "pikachu", "thunderbolt", "--format", "toon"])
+    result = runner.invoke(
+        app, ["can-learn", "pikachu", "thunderbolt", "--format", "toon"]
+    )
     assert result.exit_code == 0
     assert "can_learn: true" in result.output
     assert "machine" in result.output
@@ -174,9 +176,7 @@ def test_can_learn_json_answers_with_a_boolean(install_client):
 
 def test_can_learn_table_reports_a_negative_on_stderr(install_client):
     install_client(_client())
-    result = runner.invoke(
-        app, ["can-learn", "pikachu", "fly", "--format", "table"]
-    )
+    result = runner.invoke(app, ["can-learn", "pikachu", "fly", "--format", "table"])
     assert result.exit_code == 1
     assert "cannot learn" in strip_ansi(result.stderr)
 
@@ -204,9 +204,7 @@ def test_evolution_from_a_mid_chain_member_returns_the_whole_chain(install_clien
 
 
 def test_evolution_of_a_non_evolving_pokemon_exits_0(install_client):
-    install_client(
-        _client(resources={"evolution-chain": EVOLUTION_CHAIN_SINGLE})
-    )
+    install_client(_client(resources={"evolution-chain": EVOLUTION_CHAIN_SINGLE}))
     result = runner.invoke(app, ["evolution", "tauros", "--format", "toon"])
     assert result.exit_code == 0
     assert "tauros" in result.output
@@ -287,9 +285,7 @@ def test_forms_lists_varieties_marking_the_default(install_client):
 
 
 def test_forms_with_only_a_default_variety_exits_0(install_client):
-    install_client(
-        _client(resources={"pokemon-species": POKEMON_SPECIES_DEFAULT_ONLY})
-    )
+    install_client(_client(resources={"pokemon-species": POKEMON_SPECIES_DEFAULT_ONLY}))
     result = runner.invoke(app, ["forms", "tauros", "--format", "toon"])
     assert result.exit_code == 0
     assert "tauros" in result.output
@@ -397,8 +393,14 @@ def test_method_is_case_insensitive(install_client):
 def _detail(group: str, group_id: int, method: str, level: int) -> dict:
     return {
         "level_learned_at": level,
-        "move_learn_method": {"name": method, "url": f"https://pokeapi.co/api/v2/move-learn-method/{method}/"},
-        "version_group": {"name": group, "url": f"https://pokeapi.co/api/v2/version-group/{group_id}/"},
+        "move_learn_method": {
+            "name": method,
+            "url": f"https://pokeapi.co/api/v2/move-learn-method/{method}/",
+        },
+        "version_group": {
+            "name": group,
+            "url": f"https://pokeapi.co/api/v2/version-group/{group_id}/",
+        },
     }
 
 
@@ -417,7 +419,9 @@ def test_most_recent_learn_method_follows_release_order_not_id():
             }
         ]
     )
-    assert [(m.name, m.learn_method, m.level) for m in moves] == [("headbutt", "level-up", 12)]
+    assert [(m.name, m.learn_method, m.level) for m in moves] == [
+        ("headbutt", "level-up", 12)
+    ]
 
 
 def test_unknown_version_group_is_treated_as_newest():
@@ -470,7 +474,16 @@ def test_extract_moves_limits_to_version_groups():
 def test_can_learn_by_machine_matches_an_older_game(install_client):
     install_client(_client(resources={"pokemon": GYARADOS}))
     result = runner.invoke(
-        app, ["can-learn", "gyarados", "blizzard", "--method", "machine", "--format", "toon"]
+        app,
+        [
+            "can-learn",
+            "gyarados",
+            "blizzard",
+            "--method",
+            "machine",
+            "--format",
+            "toon",
+        ],
     )
     assert result.exit_code == 0
     assert "method: machine" in result.output
@@ -481,7 +494,17 @@ def test_can_learn_in_game_accepts_version_or_group(game, install_client):
     install_client(_client(resources={"pokemon": GYARADOS}))
     result = runner.invoke(
         app,
-        ["can-learn", "gyarados", "blizzard", "--method", "machine", "--game", game, "--format", "toon"],
+        [
+            "can-learn",
+            "gyarados",
+            "blizzard",
+            "--method",
+            "machine",
+            "--game",
+            game,
+            "--format",
+            "toon",
+        ],
     )
     assert result.exit_code == 0
     assert "game: " in result.output
@@ -491,7 +514,17 @@ def test_can_learn_answers_no_when_game_lacks_the_move(install_client):
     install_client(_client(resources={"pokemon": GYARADOS}))
     result = runner.invoke(
         app,
-        ["can-learn", "gyarados", "earthquake", "--method", "machine", "--game", "red", "--format", "toon"],
+        [
+            "can-learn",
+            "gyarados",
+            "earthquake",
+            "--method",
+            "machine",
+            "--game",
+            "red",
+            "--format",
+            "toon",
+        ],
     )
     assert result.exit_code == 1
     assert "can_learn: false" in result.output
@@ -500,7 +533,9 @@ def test_can_learn_answers_no_when_game_lacks_the_move(install_client):
 
 def test_moves_in_game_echoes_game_and_filters(install_client):
     install_client(_client(resources={"pokemon": GYARADOS}))
-    result = runner.invoke(app, ["moves", "gyarados", "--game", "red", "--format", "toon"])
+    result = runner.invoke(
+        app, ["moves", "gyarados", "--game", "red", "--format", "toon"]
+    )
     assert result.exit_code == 0
     assert "game: red" in result.output
     assert "count: 2" in result.output
@@ -509,7 +544,9 @@ def test_moves_in_game_echoes_game_and_filters(install_client):
 
 def test_moves_normalizes_game_in_output(install_client):
     install_client(_client(resources={"pokemon": GYARADOS}))
-    result = runner.invoke(app, ["moves", "gyarados", "--game", "Red Blue", "--format", "toon"])
+    result = runner.invoke(
+        app, ["moves", "gyarados", "--game", "Red Blue", "--format", "toon"]
+    )
     assert "game: red-blue" in result.output
 
 
@@ -538,7 +575,9 @@ def test_moves_empty_in_game_json_carries_game_and_zero(install_client):
 
 def test_moves_json_in_game_carries_game(install_client):
     install_client(_client(resources={"pokemon": GYARADOS}))
-    result = runner.invoke(app, ["moves", "gyarados", "--game", "red", "--format", "json"])
+    result = runner.invoke(
+        app, ["moves", "gyarados", "--game", "red", "--format", "json"]
+    )
     data = json.loads(result.output)
     assert data["game"] == "red"
     assert {m["name"] for m in data["moves"]} == {"blizzard", "bite"}
@@ -547,9 +586,16 @@ def test_moves_json_in_game_carries_game(install_client):
 @pytest.mark.parametrize("fmt", ["table", "toon", "json"])
 def test_moves_and_can_learn_with_game_support_every_format(fmt, install_client):
     install_client(_client(resources={"pokemon": GYARADOS}))
-    assert runner.invoke(app, ["moves", "gyarados", "--game", "red", "--format", fmt]).exit_code == 0
     assert (
-        runner.invoke(app, ["can-learn", "gyarados", "bite", "--game", "red", "--format", fmt]).exit_code
+        runner.invoke(
+            app, ["moves", "gyarados", "--game", "red", "--format", fmt]
+        ).exit_code
+        == 0
+    )
+    assert (
+        runner.invoke(
+            app, ["can-learn", "gyarados", "bite", "--game", "red", "--format", fmt]
+        ).exit_code
         == 0
     )
 
@@ -603,7 +649,9 @@ def _multi_client():
 
 def test_encounters_in_game_keeps_only_that_version(install_client):
     install_client(_multi_client())
-    result = runner.invoke(app, ["encounters", "ralts", "--game", "ruby", "--format", "toon"])
+    result = runner.invoke(
+        app, ["encounters", "ralts", "--game", "ruby", "--format", "toon"]
+    )
     assert result.exit_code == 0
     assert "game: ruby" in result.output
     assert "areas: 1" in result.output
@@ -618,19 +666,25 @@ def test_encounters_in_group_keeps_its_versions(install_client):
     )
     data = json.loads(result.output)
     assert data["game"] == "ruby-sapphire"
-    assert [e["location_area"]["name"] for e in data["encounters"]] == ["hoenn-route-102-area"]
+    assert [e["location_area"]["name"] for e in data["encounters"]] == [
+        "hoenn-route-102-area"
+    ]
 
 
 def test_encounters_sword_excludes_dlc_versions(install_client):
     install_client(_multi_client())
-    result = runner.invoke(app, ["encounters", "ralts", "--game", "sword", "--format", "toon"])
+    result = runner.invoke(
+        app, ["encounters", "ralts", "--game", "sword", "--format", "toon"]
+    )
     assert "rolling-fields-area" in result.output
     assert "fields-of-honor-area" not in result.output
 
 
 def test_encounters_empty_in_game_names_the_game(install_client):
     install_client(_multi_client())
-    result = runner.invoke(app, ["encounters", "ralts", "--game", "red", "--format", "toon"])
+    result = runner.invoke(
+        app, ["encounters", "ralts", "--game", "red", "--format", "toon"]
+    )
     assert result.exit_code == 0
     assert "areas: 0" in result.output
     assert "No recorded encounter locations in red" in result.output
@@ -646,7 +700,9 @@ def test_encounters_without_game_is_unchanged(install_client):
 @pytest.mark.parametrize("fmt", ["table", "toon", "json"])
 def test_encounters_with_game_supports_every_format(fmt, install_client):
     install_client(_multi_client())
-    result = runner.invoke(app, ["encounters", "ralts", "--game", "ruby", "--format", fmt])
+    result = runner.invoke(
+        app, ["encounters", "ralts", "--game", "ruby", "--format", fmt]
+    )
     assert result.exit_code == 0
 
 
@@ -679,31 +735,46 @@ def test_can_learn_in_dlc_uses_base_game_learnset(install_client):
     install_client(_client(resources={"pokemon": base_only}))
     result = runner.invoke(
         app,
-        ["can-learn", "gyarados", "blizzard", "--game", "the-isle-of-armor-sword", "--format", "toon"],
+        [
+            "can-learn",
+            "gyarados",
+            "blizzard",
+            "--game",
+            "the-isle-of-armor-sword",
+            "--format",
+            "toon",
+        ],
     )
     assert result.exit_code == 0
 
 
 def test_moves_hint_keeps_the_game(install_client):
     install_client(_client(resources={"pokemon": GYARADOS}))
-    result = runner.invoke(app, ["moves", "gyarados", "--game", "red", "--format", "toon"])
+    result = runner.invoke(
+        app, ["moves", "gyarados", "--game", "red", "--format", "toon"]
+    )
     assert "pokecli can-learn gyarados <move_name> --game red" in result.output
 
 
 def test_moves_in_game_without_learnset_data_says_so(install_client):
     """No detail at all for the game is missing data, not an empty filter."""
     install_client(_client(resources={"pokemon": GYARADOS}))
-    result = runner.invoke(app, ["moves", "gyarados", "--game", "legends-za", "--format", "toon"])
+    result = runner.invoke(
+        app, ["moves", "gyarados", "--game", "legends-za", "--format", "toon"]
+    )
     assert result.exit_code == 0
     assert "count: 0" in result.output
     assert "No learnset data for gyarados in legends-za" in result.output
 
 
 @pytest.mark.parametrize("fmt", ["toon", "json"])
-def test_can_learn_in_game_without_learnset_data_is_an_error_not_no(fmt, install_client):
+def test_can_learn_in_game_without_learnset_data_is_an_error_not_no(
+    fmt, install_client
+):
     install_client(_client(resources={"pokemon": GYARADOS}))
     result = runner.invoke(
-        app, ["can-learn", "gyarados", "blizzard", "--game", "legends-za", "--format", fmt]
+        app,
+        ["can-learn", "gyarados", "blizzard", "--game", "legends-za", "--format", fmt],
     )
     assert result.exit_code == 1
     assert "can_learn" not in result.stdout

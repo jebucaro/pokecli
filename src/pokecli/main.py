@@ -63,7 +63,7 @@ def _bin_path() -> str:
     path = shutil.which("pokecli") or sys.argv[0]
     home = str(Path.home())
     if path.startswith(home):
-        path = "~" + path[len(home):]
+        path = "~" + path[len(home) :]
     return path
 
 
@@ -134,7 +134,9 @@ def _show_home_view_table() -> None:
         )
         if non_empty:
             console.print(f"[bold]Cache[/bold] [dim]{chars.dash} {total} entries[/dim]")
-            cache_table = Table(show_header=False, box=None, padding=(0, 2), pad_edge=False)
+            cache_table = Table(
+                show_header=False, box=None, padding=(0, 2), pad_edge=False
+            )
             cache_table.add_column("Resource", style="cyan", no_wrap=True)
             cache_table.add_column("Entries", justify="right", style="bold")
             for resource, count in non_empty[:5]:

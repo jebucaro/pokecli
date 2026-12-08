@@ -42,13 +42,19 @@ def test_timeout_names_the_limit_and_url_instead_of_unreachable():
 
 
 def test_connect_error_carries_the_underlying_reason():
-    code, text = _run(httpx.ConnectError("[Errno -3] Temporary failure in name resolution", request=_request()))
+    code, text = _run(
+        httpx.ConnectError(
+            "[Errno -3] Temporary failure in name resolution", request=_request()
+        )
+    )
     assert code == 1
     assert "ConnectError" in text
     assert "name resolution" in text
 
 
-@pytest.mark.parametrize("exc_type", [httpx.ReadError, httpx.RemoteProtocolError, httpx.ProxyError])
+@pytest.mark.parametrize(
+    "exc_type", [httpx.ReadError, httpx.RemoteProtocolError, httpx.ProxyError]
+)
 def test_every_transport_error_is_reported_not_raised(exc_type):
     """These used to escape as a traceback."""
     code, text = _run(exc_type("connection reset", request=_request()))
@@ -58,14 +64,18 @@ def test_every_transport_error_is_reported_not_raised(exc_type):
 
 def test_404_reports_not_found():
     response = httpx.Response(404, request=_request())
-    code, text = _run(httpx.HTTPStatusError("404", request=_request(), response=response))
+    code, text = _run(
+        httpx.HTTPStatusError("404", request=_request(), response=response)
+    )
     assert code == 1
     assert "Not found: 'cubone'" in text
 
 
 def test_other_http_status_reports_code_and_url():
     response = httpx.Response(503, request=_request())
-    code, text = _run(httpx.HTTPStatusError("503", request=_request(), response=response))
+    code, text = _run(
+        httpx.HTTPStatusError("503", request=_request(), response=response)
+    )
     assert code == 1
     assert "HTTP 503" in text
     assert URL in text

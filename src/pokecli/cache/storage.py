@@ -11,7 +11,7 @@ import os
 import sys
 import tempfile
 import time
-from typing import Any, Optional
+from typing import Any
 
 from tinydb.storages import JSONStorage
 
@@ -22,7 +22,7 @@ class ResilientJSONStorage(JSONStorage):
         self._warned = False
         super().__init__(path, *args, **kwargs)
 
-    def read(self) -> Optional[dict[str, dict[str, Any]]]:
+    def read(self) -> dict[str, dict[str, Any]] | None:
         try:
             return super().read()
         except json.JSONDecodeError:
@@ -51,7 +51,8 @@ class ResilientJSONStorage(JSONStorage):
         finally:
             # reopen on the live file, whether it was replaced or left as it was
             if self._handle.closed:
-                self._handle = open(self._path, mode=self._mode)
+                # TinyDB keeps this handle open for the storage's lifetime
+                self._handle = open(self._path, mode=self._mode)  # noqa: SIM115
 
     def _quarantine(self) -> None:
         """Move the corrupt file aside so a fresh cache can take its place.
@@ -65,7 +66,8 @@ class ResilientJSONStorage(JSONStorage):
             os.replace(self._path, backup)
             # recreate an empty file and reopen so later reads see empty state
             open(self._path, "a").close()
-            self._handle = open(self._path, mode=self._mode)
+            # TinyDB keeps this handle open for the storage's lifetime
+            self._handle = open(self._path, mode=self._mode)  # noqa: SIM115
             if not self._warned:
                 print(
                     f"pokecli: cache file was corrupt, backed it up to {backup} "

@@ -231,7 +231,9 @@ def test_skill_options_table_covers_every_cli_option():
     missing = _cli_option_flags() - documented
     assert not missing, f"SKILL.md '## Options' omits: {sorted(missing)}"
     stale = documented - _cli_option_flags()
-    assert not stale, f"SKILL.md '## Options' names options that no longer exist: {sorted(stale)}"
+    assert not stale, (
+        f"SKILL.md '## Options' names options that no longer exist: {sorted(stale)}"
+    )
 
 
 def test_skill_options_table_lists_every_learn_method():
