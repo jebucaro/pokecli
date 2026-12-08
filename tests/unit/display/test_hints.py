@@ -8,6 +8,7 @@ validity test at the bottom is the guard.
 
 import pytest
 import typer.main
+from rich.console import Console
 
 from pokecli.display.hints import (
     _HINT_BUILDERS,
@@ -72,7 +73,9 @@ class TestGetType:
 
 class TestGetLocation:
     def test_suggests_the_first_area(self):
-        hints = get_hints("get.location", {"name": "x", "first_area": "kanto-route-1-area"})
+        hints = get_hints(
+            "get.location", {"name": "x", "first_area": "kanto-route-1-area"}
+        )
         assert hints == ["pokecli get location-area kanto-route-1-area"]
 
     def test_returns_nothing_without_areas(self):
@@ -81,13 +84,17 @@ class TestGetLocation:
 
 class TestGetLocationArea:
     def test_points_back_at_the_parent_location(self):
-        hints = get_hints("get.location-area", {"name": "a", "location": "canalave-city"})
+        hints = get_hints(
+            "get.location-area", {"name": "a", "location": "canalave-city"}
+        )
         assert hints == ["pokecli get location canalave-city"]
 
 
 class TestGetRegion:
     def test_suggests_the_first_location(self):
-        hints = get_hints("get.region", {"name": "kanto", "first_location": "pallet-town"})
+        hints = get_hints(
+            "get.region", {"name": "kanto", "first_location": "pallet-town"}
+        )
         assert hints == ["pokecli get location pallet-town"]
 
 
@@ -113,7 +120,9 @@ class TestDerivedCommands:
         assert "pokecli get pokemon-species eevee" in hints
 
     def test_encounters_with_an_area(self):
-        hints = get_hints("encounters", {"name": "pikachu", "first_area": "forest-area"})
+        hints = get_hints(
+            "encounters", {"name": "pikachu", "first_area": "forest-area"}
+        )
         assert "pokecli get location-area forest-area" in hints
 
     def test_encounters_without_an_area(self):
@@ -121,7 +130,9 @@ class TestDerivedCommands:
         assert "pokecli get location-area <area_name>" in hints
 
     def test_forms_with_a_variety(self):
-        hints = get_hints("forms", {"name": "charizard", "first_variety": "charizard-mega-x"})
+        hints = get_hints(
+            "forms", {"name": "charizard", "first_variety": "charizard-mega-x"}
+        )
         assert hints == ["pokecli get pokemon-form charizard-mega-x"]
 
     def test_forms_without_a_variety(self):
@@ -131,15 +142,21 @@ class TestDerivedCommands:
 
 class TestListAndSearch:
     def test_list_points_at_a_concrete_record(self):
-        hints = get_hints("list.pokemon", {"resource": "pokemon", "first_name": "bulbasaur"})
+        hints = get_hints(
+            "list.pokemon", {"resource": "pokemon", "first_name": "bulbasaur"}
+        )
         assert hints == ["pokecli get pokemon bulbasaur"]
 
     def test_search_shares_the_list_shape(self):
-        hints = get_hints("search.move", {"resource": "move", "first_name": "thunderbolt"})
+        hints = get_hints(
+            "search.move", {"resource": "move", "first_name": "thunderbolt"}
+        )
         assert hints == ["pokecli get move thunderbolt"]
 
     def test_empty_page_produces_no_hint(self):
-        assert get_hints("list.pokemon", {"resource": "pokemon", "first_name": None}) == []
+        assert (
+            get_hints("list.pokemon", {"resource": "pokemon", "first_name": None}) == []
+        )
 
     @pytest.mark.parametrize("resource", RESOURCE_NAMES)
     def test_every_resource_gets_a_list_hint(self, resource):
@@ -162,12 +179,12 @@ class TestFormatting:
         assert format_hints_toon([]) == ""
 
     def test_table_formatting_is_dim_markup(self):
-        text = format_hints_table(["pokecli moves pikachu"])
+        text = format_hints_table(["pokecli moves pikachu"], Console())
         assert "Next steps" in text
         assert "pokecli moves pikachu" in text
 
     def test_table_formatting_of_nothing_is_empty(self):
-        assert format_hints_table([]) == ""
+        assert format_hints_table([], Console()) == ""
 
 
 # --------------------------------------------------------------------------
@@ -208,9 +225,7 @@ def test_every_hint_resolves_to_a_real_command(key, hint):
 
     if argv[1] in {"get", "list", "search"}:
         target = argv[2]
-        assert target in RESOURCE_NAMES, (
-            f"{key}: '{target}' is not a valid resource"
-        )
+        assert target in RESOURCE_NAMES, f"{key}: '{target}' is not a valid resource"
 
 
 @pytest.mark.parametrize(

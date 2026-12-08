@@ -13,6 +13,7 @@ import pytest
 from rich.console import Console
 
 from pokecli.display.common import uses_unicode
+from pokecli.display.hints import format_hints_table
 from pokecli.display.pokemon import _stat_bar, render_pokemon
 from pokecli.models.pokemon import Pokemon
 
@@ -70,6 +71,23 @@ def test_stat_bar_ascii_fallback_is_pure_ascii():
     bar = _stat_bar(90, unicode=False)
     bar.encode("cp1252")  # must not raise
     assert set(bar) <= {"#", "."}
+
+
+def test_table_hints_do_not_crash_on_cp1252():
+    console, buf = _cp1252_console()
+    console.print(format_hints_table(["pokecli moves pikachu"], console))
+    console.file.flush()  # would raise UnicodeEncodeError if the arrow leaked
+    output = buf.getvalue().decode("cp1252")
+    assert "-> pokecli moves pikachu" in output
+    assert "\u2192" not in output
+
+
+def test_table_hints_keep_the_unicode_arrow_on_utf8():
+    buf = io.BytesIO()
+    console = Console(file=io.TextIOWrapper(buf, encoding="utf-8"), width=80)
+    console.print(format_hints_table(["pokecli moves pikachu"], console))
+    console.file.flush()
+    assert "\u2192 pokecli moves pikachu" in buf.getvalue().decode("utf-8")
 
 
 def test_checkmark_crashes_but_ascii_marker_is_safe():

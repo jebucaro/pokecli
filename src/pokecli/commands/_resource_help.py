@@ -22,7 +22,9 @@ PANEL_TITLE = "Resources"
 
 def resource_panel() -> Panel:
     """Every resource name beside its purpose, in table order."""
-    table = Table(show_header=False, box=None, expand=True, padding=(0, 1), pad_edge=False)
+    table = Table(
+        show_header=False, box=None, expand=True, padding=(0, 1), pad_edge=False
+    )
     table.add_column("Resource", style="bold cyan", no_wrap=True)
     table.add_column("Purpose")
     for res in RESOURCES:

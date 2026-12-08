@@ -49,9 +49,7 @@ def skill_text_for(agent: Agent, text: str) -> str:
     lines = text.splitlines(keepends=True)
     if not lines or lines[0].strip() != "---":
         return text
-    end = next(
-        (i for i in range(1, len(lines)) if lines[i].strip() == "---"), None
-    )
+    end = next((i for i in range(1, len(lines)) if lines[i].strip() == "---"), None)
     if end is None:
         return text
     kept = [
@@ -93,7 +91,9 @@ def install(
     skill_pkg = importlib.resources.files("pokecli.skills.pokecli")
 
     skill_md = skill_pkg.joinpath("SKILL.md").read_text(encoding="utf-8")
-    (dest_dir / "SKILL.md").write_text(skill_text_for(agent, skill_md), encoding="utf-8")
+    (dest_dir / "SKILL.md").write_text(
+        skill_text_for(agent, skill_md), encoding="utf-8"
+    )
 
     refs_dir = dest_dir / "references"
     refs_dir.mkdir(exist_ok=True)

@@ -125,7 +125,10 @@ EVOLUTION_CHAIN = {
             {
                 "species": _named("charmeleon", "pokemon-species", 5),
                 "evolution_details": [
-                    {"trigger": _named("level-up", "evolution-trigger", 1), "min_level": 16}
+                    {
+                        "trigger": _named("level-up", "evolution-trigger", 1),
+                        "min_level": 16,
+                    }
                 ],
                 "evolves_to": [],
             }
@@ -282,7 +285,10 @@ POKEDEX = {
     "is_main_series": True,
     "descriptions": [],
     "pokemon_entries": [
-        {"entry_number": 1, "pokemon_species": _named("bulbasaur", "pokemon-species", 1)}
+        {
+            "entry_number": 1,
+            "pokemon_species": _named("bulbasaur", "pokemon-species", 1),
+        }
     ],
 }
 

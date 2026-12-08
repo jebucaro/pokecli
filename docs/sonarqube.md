@@ -7,7 +7,7 @@ Run static analysis and coverage reporting against your SonarQube Community serv
 - A running SonarQube Community server accessible from your machine
 - A project created on the server with key `pokecli`
 - A project analysis token (generated in SonarQube > Your Project > Project Settings > Analysis Tokens)
-- Python >= 3.12 and [uv](https://github.com/astral-sh/uv)
+- Python >= 3.13 and [uv](https://github.com/astral-sh/uv)
 
 ## One-Time Setup
 

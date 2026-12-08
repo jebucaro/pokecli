@@ -1,38 +1,38 @@
 """Tests for TOON schema transforms."""
 
-
 from pokecli.display.toon_schemas import (
-    pokemon_toon,
-    move_toon,
     ability_toon,
-    item_toon,
-    type_toon,
-    nature_toon,
-    location_toon,
-    region_toon,
-    machine_toon,
-    evolution_chain_toon,
-    pokemon_moves_toon,
     encounters_toon,
+    evolution_chain_toon,
+    item_toon,
+    location_toon,
+    machine_toon,
+    move_toon,
+    nature_toon,
+    pokemon_moves_toon,
+    pokemon_toon,
+    region_toon,
     resource_list_toon,
+    type_toon,
 )
+from pokecli.models.ability import Ability, AbilityEffect
+from pokecli.models.common import ListResult, NamedResource
+from pokecli.models.evolution import ChainLink, EvolutionChain, EvolutionDetail
+from pokecli.models.item import Item, ItemEffect, ItemPrice
+from pokecli.models.location import Location, Region
+from pokecli.models.machine import Machine
+from pokecli.models.move import Move, MoveEffectEntry
+from pokecli.models.nature import Nature
 from pokecli.models.pokemon import (
     Pokemon,
-    PokemonType,
     PokemonAbility,
-    PokemonStat,
-    PokemonSprites,
     PokemonMoveEntry,
+    PokemonSprites,
+    PokemonStat,
+    PokemonType,
 )
-from pokecli.models.move import Move, MoveEffectEntry
-from pokecli.models.ability import Ability, AbilityEffect
-from pokecli.models.item import Item, ItemEffect, ItemPrice
-from pokecli.models.evolution import EvolutionChain, ChainLink, EvolutionDetail
-from pokecli.models.location import Location, Region
-from pokecli.models.common import NamedResource, ListResult
-from pokecli.models.nature import Nature
-from pokecli.models.type import PokemonType as TypeModel, TypeDamageRelations
-from pokecli.models.machine import Machine
+from pokecli.models.type import PokemonType as TypeModel
+from pokecli.models.type import TypeDamageRelations
 
 
 def _nr(name: str, url: str = "https://pokeapi.co/api/v2/test/1/") -> NamedResource:
@@ -201,7 +201,10 @@ class TestAbilityToon:
                     language=_nr("en"),
                 ),
             ],
-            pokemon=[{"pokemon": {"name": "arcanine"}}, {"pokemon": {"name": "gyarados"}}],
+            pokemon=[
+                {"pokemon": {"name": "arcanine"}},
+                {"pokemon": {"name": "gyarados"}},
+            ],
         )
 
         fields = ability_toon(ability)

@@ -2,8 +2,8 @@ from rich.console import Console
 from rich.panel import Panel
 from rich.text import Text
 
-from pokecli.display.common import format_name, get_chars, uses_unicode
 from pokecli.display._evolution_helpers import describe_trigger as _describe_trigger
+from pokecli.display.common import format_name, get_chars, uses_unicode
 from pokecli.models.evolution import (
     ChainLink,
     EvolutionChain,

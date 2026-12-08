@@ -10,8 +10,8 @@ import sys
 import httpx
 import pytest
 
-from pokecli.cache.store import CacheStore
 import pokecli.main  # noqa: F401  - ensures sys.modules["pokecli.main"] exists
+from pokecli.cache.store import CacheStore
 
 
 def strip_ansi(text: str) -> str:

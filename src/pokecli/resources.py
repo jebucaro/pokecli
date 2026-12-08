@@ -13,14 +13,16 @@ Five consumers read this table:
   * next-step hint construction
 """
 
+from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Any, Callable
+from typing import Any
 
 from pydantic import BaseModel
 from rich.console import Console
 
-from pokecli.display.berry import render_berry
+from pokecli.display import toon_schemas as ts
 from pokecli.display.ability import render_ability
+from pokecli.display.berry import render_berry
 from pokecli.display.evolution import render_evolution, render_species
 from pokecli.display.game import (
     render_generation,
@@ -40,7 +42,6 @@ from pokecli.display.nature import render_nature
 from pokecli.display.pokemon import render_pokemon
 from pokecli.display.pokemon_form import render_pokemon_form
 from pokecli.display.type import render_type
-from pokecli.display import toon_schemas as ts
 from pokecli.models.ability import Ability
 from pokecli.models.berry import Berry
 from pokecli.models.evolution import EvolutionChain, PokemonSpecies

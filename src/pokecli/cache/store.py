@@ -1,4 +1,5 @@
 from pathlib import Path
+from typing import Self
 
 from tinydb import Query, TinyDB
 
@@ -62,7 +63,7 @@ class CacheStore:
     def close(self) -> None:
         self._db.close()
 
-    def __enter__(self) -> "CacheStore":
+    def __enter__(self) -> Self:
         return self
 
     def __exit__(self, *_) -> None:

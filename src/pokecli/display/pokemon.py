@@ -95,8 +95,7 @@ def _render_move_summary(
             parts.append(f"[{color}]{counts[method]} {method}[/]")
     console.print()
     console.print(
-        f"  [bold]{total} moves[/bold]  {chars.dash}  "
-        + separator.join(parts),
+        f"  [bold]{total} moves[/bold]  {chars.dash}  " + separator.join(parts),
         highlight=False,
     )
 
@@ -126,7 +125,9 @@ def render_pokemon_moves(
     if method_filter is not None:
         title = f"{name.capitalize()} {chars.dash} {method_filter} moves{scope} ({len(moves)})"
     else:
-        title = f"{name.capitalize()} {chars.dash} learnable moves{scope} ({len(moves)})"
+        title = (
+            f"{name.capitalize()} {chars.dash} learnable moves{scope} ({len(moves)})"
+        )
 
     table = Table(
         title=title,

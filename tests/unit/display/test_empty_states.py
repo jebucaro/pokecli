@@ -1,16 +1,17 @@
 """Test definitive empty states across display functions."""
 
 from io import StringIO
+
 from rich.console import Console
 
-from pokecli.display.common import render_list
 from pokecli.display.ability import render_ability
-from pokecli.display.move import render_move
+from pokecli.display.common import render_list
 from pokecli.display.item import render_item
-from pokecli.models.common import ListResult, NamedResource
+from pokecli.display.move import render_move
 from pokecli.models.ability import Ability
-from pokecli.models.move import Move
+from pokecli.models.common import ListResult, NamedResource
 from pokecli.models.item import Item, ItemPrice
+from pokecli.models.move import Move
 
 
 def _item_prices(purchase_price=100, sell_price=50):
@@ -355,9 +356,7 @@ def test_render_item_null_purchase_price_shows_dash():
                 currency=NamedResource(name="poke-dollar", url="http://example.com"),
                 purchase_price=None,
                 sell_price=None,
-                version_group=NamedResource(
-                    name="red-blue", url="http://example.com"
-                ),
+                version_group=NamedResource(name="red-blue", url="http://example.com"),
             )
         ],
         fling_power=None,

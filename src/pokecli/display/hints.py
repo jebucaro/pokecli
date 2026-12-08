@@ -6,7 +6,11 @@ asserts that, since these paths live in strings and so cannot be caught by a
 signature change.
 """
 
-from typing import Callable
+from collections.abc import Callable
+
+from rich.console import Console
+
+from pokecli.display.common import get_chars
 
 # Placeholders for values the current response does not supply. Kept in angle
 # brackets so they read as arguments to fill in rather than literal names.
@@ -207,8 +211,11 @@ def format_hints_toon(hints: list[str]) -> str:
     return toons.dumps({"help": hints})
 
 
-def format_hints_table(hints: list[str]) -> str:
+def format_hints_table(hints: list[str], console: Console) -> str:
     """Format hints as dim Rich markup for table output.
+
+    The arrow falls back to ``->`` when the console cannot encode Unicode, as
+    on a redirected Windows stdout using cp1252.
 
     Example output:
     \n[dim]Next steps:[/dim]
@@ -216,7 +223,8 @@ def format_hints_table(hints: list[str]) -> str:
     """
     if not hints:
         return ""
+    arrow = get_chars(console).arrow_r
     lines = ["\n[dim]Next steps:[/dim]"]
     for hint in hints:
-        lines.append(f"[dim]  → {hint}[/dim]")
+        lines.append(f"[dim]  {arrow} {hint}[/dim]")
     return "\n".join(lines)

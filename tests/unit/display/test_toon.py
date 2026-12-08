@@ -24,20 +24,28 @@ class TestToonsSingle:
     """Serialization of a single resource dict via toons.dumps."""
 
     def test_renders_label_and_fields(self):
-        result = toons.dumps({"pokemon": {
-            "id": 25,
-            "name": "pikachu",
-            "types": "electric",
-        }})
+        result = toons.dumps(
+            {
+                "pokemon": {
+                    "id": 25,
+                    "name": "pikachu",
+                    "types": "electric",
+                }
+            }
+        )
         expected = "pokemon:\n  id: 25\n  name: pikachu\n  types: electric"
         assert result == expected
 
     def test_none_values_render_as_null(self):
-        result = toons.dumps({"move": {
-            "id": 1,
-            "name": "pound",
-            "power": None,
-        }})
+        result = toons.dumps(
+            {
+                "move": {
+                    "id": 1,
+                    "name": "pound",
+                    "power": None,
+                }
+            }
+        )
         assert "  power: null" in result
 
 
@@ -45,10 +53,14 @@ class TestToonsList:
     """Serialization of a uniform list[dict] via toons.dumps (tabular)."""
 
     def test_renders_tabular_header_and_rows(self):
-        result = toons.dumps({"moves": [
-            {"name": "thunderbolt", "method": "machine", "level": 0},
-            {"name": "thunder", "method": "level-up", "level": 42},
-        ]})
+        result = toons.dumps(
+            {
+                "moves": [
+                    {"name": "thunderbolt", "method": "machine", "level": 0},
+                    {"name": "thunder", "method": "level-up", "level": 42},
+                ]
+            }
+        )
         assert "moves[2]{name,method,level}:" in result
         assert "  thunderbolt,machine,0" in result
         assert "  thunder,level-up,42" in result
@@ -60,15 +72,23 @@ class TestToonsList:
         assert result == "encounters: []"
 
     def test_values_with_commas_get_quoted(self):
-        result = toons.dumps({"items": [
-            {"name": "potion", "effect": "Restores HP by 20, max 100"},
-        ]})
+        result = toons.dumps(
+            {
+                "items": [
+                    {"name": "potion", "effect": "Restores HP by 20, max 100"},
+                ]
+            }
+        )
         assert '  potion,"Restores HP by 20, max 100"' in result
 
     def test_none_values_in_rows_render_as_null(self):
-        result = toons.dumps({"moves": [
-            {"name": "growl", "power": None},
-        ]})
+        result = toons.dumps(
+            {
+                "moves": [
+                    {"name": "growl", "power": None},
+                ]
+            }
+        )
         assert "  growl,null" in result
 
 

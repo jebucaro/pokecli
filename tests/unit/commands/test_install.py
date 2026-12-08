@@ -39,6 +39,8 @@ def home(tmp_path, monkeypatch):
     home = tmp_path / "home"
     home.mkdir()
     monkeypatch.setenv("HOME", str(home))
+    # Path.home() reads USERPROFILE on Windows, not HOME
+    monkeypatch.setenv("USERPROFILE", str(home))
     monkeypatch.delenv("KIRO_HOME", raising=False)
     return home
 
@@ -104,9 +106,7 @@ def test_empty_kiro_home_falls_back_to_home(home, workspace):
 
 def test_kiro_home_does_not_affect_local_install(home, workspace, tmp_path):
     kiro_home = tmp_path / "team-kiro"
-    result = _install(
-        "--agent", "kiro", "--local", env={"KIRO_HOME": str(kiro_home)}
-    )
+    result = _install("--agent", "kiro", "--local", env={"KIRO_HOME": str(kiro_home)})
     assert result.exit_code == 0, result.output
     assert (workspace / ".kiro" / "skills" / "pokecli" / "SKILL.md").is_file()
     assert not kiro_home.exists()

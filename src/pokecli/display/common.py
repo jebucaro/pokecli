@@ -37,6 +37,7 @@ def extract_effect_and_chance(
     text = text.strip()
     return text, effect_chance
 
+
 METHOD_COLORS: dict[str, str] = {
     "level-up": "green",
     "machine": "cyan",
@@ -109,7 +110,9 @@ def render_list(result: ListResult, console: Console) -> None:
     chars = get_chars(console)
 
     if not result.results:
-        console.print(f"[dim]0 results at this offset. ({result.count} total exist)[/dim]")
+        console.print(
+            f"[dim]0 results at this offset. ({result.count} total exist)[/dim]"
+        )
         return
 
     table = Table(title=f"Results ({result.count} total)", show_lines=False)
