@@ -69,7 +69,7 @@ def _emit_hints(hints: list[str], fmt: str) -> None:
         if text:
             print_toon("\n" + text)
     elif fmt == "table":
-        console.print(format_hints_table(hints))
+        console.print(format_hints_table(hints, console))
 
 
 _VERSION_GROUP_RANK = {name: rank for rank, name in enumerate(VERSION_GROUP_ORDER)}

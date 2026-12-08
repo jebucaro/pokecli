@@ -8,6 +8,7 @@ validity test at the bottom is the guard.
 
 import pytest
 import typer.main
+from rich.console import Console
 
 from pokecli.display.hints import (
     _HINT_BUILDERS,
@@ -178,12 +179,12 @@ class TestFormatting:
         assert format_hints_toon([]) == ""
 
     def test_table_formatting_is_dim_markup(self):
-        text = format_hints_table(["pokecli moves pikachu"])
+        text = format_hints_table(["pokecli moves pikachu"], Console())
         assert "Next steps" in text
         assert "pokecli moves pikachu" in text
 
     def test_table_formatting_of_nothing_is_empty(self):
-        assert format_hints_table([]) == ""
+        assert format_hints_table([], Console()) == ""
 
 
 # --------------------------------------------------------------------------
