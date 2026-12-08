@@ -39,6 +39,8 @@ def home(tmp_path, monkeypatch):
     home = tmp_path / "home"
     home.mkdir()
     monkeypatch.setenv("HOME", str(home))
+    # Path.home() reads USERPROFILE on Windows, not HOME
+    monkeypatch.setenv("USERPROFILE", str(home))
     monkeypatch.delenv("KIRO_HOME", raising=False)
     return home
 

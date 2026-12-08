@@ -196,12 +196,15 @@ def _help_lines(command: str) -> list[str]:
 
 
 def _panel_index(lines: list[str], title: str) -> int:
-    return next(i for i, line in enumerate(lines) if line.startswith(f"╭─ {title} "))
+    # legacy Windows consoles draw square corners instead of rounded ones
+    return next(
+        i for i, line in enumerate(lines) if line.startswith((f"╭─ {title} ", f"┌─ {title} "))
+    )
 
 
 def _resource_rows(lines: list[str]) -> list[list[str]]:
     start = _panel_index(lines, "Resources") + 1
-    end = next(i for i in range(start, len(lines)) if lines[i].startswith("╰"))
+    end = next(i for i in range(start, len(lines)) if lines[i].startswith(("╰", "└")))
     return [line.strip("│ ").split(maxsplit=1) for line in lines[start:end]]
 
 

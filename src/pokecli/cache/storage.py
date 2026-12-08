@@ -38,10 +38,9 @@ class ResilientJSONStorage(JSONStorage):
                 tmp.write(serialized)
                 tmp.flush()
                 os.fsync(tmp.fileno())
-            os.replace(tmp_path, self._path)
-            # the old handle points at the replaced inode, reopen on the new file
+            # Windows cannot replace a file that is still open, so close first
             self._handle.close()
-            self._handle = open(self._path, mode=self._mode)
+            os.replace(tmp_path, self._path)
         except BaseException:
             # leave the live file untouched and drop the temp file
             try:
@@ -49,6 +48,10 @@ class ResilientJSONStorage(JSONStorage):
             except OSError:
                 pass
             raise
+        finally:
+            # reopen on the live file, whether it was replaced or left as it was
+            if self._handle.closed:
+                self._handle = open(self._path, mode=self._mode)
 
     def _quarantine(self) -> None:
         """Move the corrupt file aside so a fresh cache can take its place.
