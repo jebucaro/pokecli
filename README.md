@@ -17,7 +17,7 @@ Running `pokecli` with no arguments shows cache status and quick-start examples,
 
 ## Requirements
 
-- Python >= 3.12
+- Python >= 3.13
 - [uv](https://github.com/astral-sh/uv) recommended, or pip
 
 ## Installation
